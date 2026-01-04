@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" prefHeight="700.0" prefWidth="700.0" spacing="15" styleClass="root" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.foro_fx.PrimaryController">
+    
+    <padding>
+        <Insets bottom="20" left="20" right="20" top="20" />
+    </padding>
+    
+    <!-- Título -->
+    <Label styleClass="title" text="Sistema de Gestión de Estudiantes">
+        <font>
+            <Font name="System Bold" size="24" />
+        </font>
+    </Label>
+    
+    <!-- Tabla de Estudiantes -->
+    <VBox prefHeight="91.0" prefWidth="822.0" spacing="10" VBox.vgrow="ALWAYS">
+        <Label styleClass="section-title" text="Lista de Estudiantes:">
+            <font>
+                <Font name="System Bold" size="14" />
+            </font>
+        </Label>
+        
+        <TableView fx:id="tableEstudiantes" styleClass="table-view" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colMatricula" prefWidth="120" text="Matrícula" />
+                <TableColumn fx:id="colNombre" prefWidth="200" text="Nombre" />
+                <TableColumn fx:id="colCarrera" prefWidth="200" text="Carrera" />
+                <TableColumn fx:id="colSemestre" prefWidth="100" text="Semestre" />
+                <TableColumn fx:id="colEmail" prefWidth="200" text="Email" />
+            </columns>
+        </TableView>
+    </VBox>
+    
+    <!-- Formulario -->
+    <VBox spacing="10" styleClass="form-container">
+        <Label styleClass="section-title" text="Datos del Estudiante:">
+            <font>
+                <Font name="System Bold" size="14" />
+            </font>
+        </Label>
+        
+        <GridPane hgap="15" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints minWidth="100" prefWidth="120" />
+                <ColumnConstraints hgrow="ALWAYS" />
+            </columnConstraints>
+            
+            <!-- Matrícula -->
+            <Label styleClass="label-field" text="Matrícula:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <TextField fx:id="txtMatricula" styleClass="text-field" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            
+            <!-- Nombre -->
+            <Label styleClass="label-field" text="Nombre:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <TextField fx:id="txtNombre" promptText="Nombre completo" styleClass="text-field" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            
+            <!-- Carrera -->
+            <Label styleClass="label-field" text="Carrera:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <TextField fx:id="txtCarrera" styleClass="text-field" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            
+            <!-- Semestre -->
+            <Label styleClass="label-field" text="Semestre:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+            <Spinner fx:id="spinSemestre" editable="true" maxWidth="150" styleClass="spinner" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            
+            <!-- Email -->
+            <Label styleClass="label-field" text="Email:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+            <TextField fx:id="txtEmail" promptText="correo@ejemplo.com" styleClass="text-field" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+         <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+         </rowConstraints>
+        </GridPane>
+    </VBox>
+    
+    <!-- Botones -->
+    <HBox alignment="CENTER" spacing="10">
+        <Button fx:id="btnNuevo" onAction="#handleNuevo" styleClass="btn-nuevo" text="Nuevo" />
+        <Button fx:id="btnGuardar" onAction="#handleGuardar" styleClass="btn-guardar" text="Guardar" />
+        <Button fx:id="btnEditar" onAction="#handleEditar" styleClass="btn-editar" text="Editar" />
+        <Button fx:id="btnEliminar" onAction="#handleEliminar" styleClass="btn-eliminar" text="Eliminar" />
+        <Button fx:id="btnLimpiar" onAction="#handleLimpiar" styleClass="btn-limpiar" text="Limpiar" />
+    </HBox>
+    
+</VBox>
